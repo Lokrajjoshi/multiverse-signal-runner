@@ -31,6 +31,8 @@ This is a small, dependency-free demonstration of how data-quality thinking can 
 
 If the mission is useful for your learning, portfolio, or classroom project, explore it, open an issue with feedback, or star the repository to help others discover it.
 
+For playtesting, accessibility feedback, and focused pull requests, read the [contribution guide](CONTRIBUTING.md).
+
 ## Controls
 
 | Action | Keyboard | Touch |
