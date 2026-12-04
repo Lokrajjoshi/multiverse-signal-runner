@@ -36,6 +36,14 @@ test('mission engine advances with score', () => {
   assert.ok(missionProgress(200) > 0);
 });
 
+test('mission boundaries remain stable at exact targets', () => {
+  assert.equal(missionIndex(-10), 0);
+  assert.equal(missionIndex(120), 1);
+  assert.equal(missionIndex(300), 2);
+  assert.equal(missionIndex(1400), 4);
+  assert.equal(missionProgress(1400), 100);
+});
+
 test('rank reflects demonstrated progress', () => {
   assert.equal(rankFromScore(100), 'SIGNAL ANALYST');
   assert.equal(rankFromScore(600), 'QUALITY ENGINEER');
