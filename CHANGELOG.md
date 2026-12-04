@@ -4,6 +4,9 @@ All notable changes to Multiverse Signal Runner are recorded here.
 
 ## [Unreleased]
 
+- Added SQL/API validation examples with a documented JSON fixture and portable quality-reporting query.
+- Added automated validation coverage for the documented API fixture.
+- Added a collaborator-reviewed accessibility checklist item for live-game link verification.
 - Collect real playtest feedback through structured GitHub issues.
 - Evaluate accessibility, telemetry clarity, and mission pacing before the next feature release.
 
