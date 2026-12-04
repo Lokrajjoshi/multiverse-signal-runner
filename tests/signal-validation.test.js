@@ -23,3 +23,37 @@ test("reports invalid signal fields", () => {
     "latency_ms must be a non-negative integer"
   ]);
 });
+
+
+test("accepts score and latency boundary values", () => {
+  assert.deepEqual(
+    validateSignalResponse({ signal: "boundary", score: 0, latency_ms: 0 }),
+    { valid: true, errors: [] }
+  );
+
+  assert.deepEqual(
+    validateSignalResponse({ signal: "boundary", score: 100, latency_ms: 999999 }),
+    { valid: true, errors: [] }
+  );
+});
+
+test("rejects non-object signal payloads", () => {
+  assert.deepEqual(validateSignalResponse(null), {
+    valid: false,
+    errors: ["response must be an object"]
+  });
+
+  assert.deepEqual(validateSignalResponse([]), {
+    valid: false,
+    errors: ["response must be an object"]
+  });
+});
+
+test("rejects whitespace-only signal names", () => {
+  const result = validateSignalResponse({ signal: "   ", score: 50, latency_ms: 10 });
+
+  assert.deepEqual(result, {
+    valid: false,
+    errors: ["signal must be a non-empty string"]
+  });
+});
