@@ -49,7 +49,7 @@ For playtesting, accessibility feedback, and focused pull requests, read the [co
 | Architecture | Dependency-free ES modules, Canvas 2D renderer, deterministic domain engine | Separation of presentation, state, and business rules |
 | Game logic | Mission progression, collision system, scoring, combo/rank model, validation pulse | Event-driven logic and state management |
 | Analytics | Live integrity, coverage, insight, signal, and high-score telemetry | Metrics-first product thinking |
-| Quality | 13 native Node.js tests with the native test runner | Testable rules without framework overhead |
+| Quality | 14 native Node.js tests with the native test runner | Testable rules without framework overhead |
 | Delivery | GitHub Actions CI and GitHub Pages deployment | Automated verification and release workflow |
 | Experience | Responsive keyboard and touch controls, reduced-motion support | Accessible, cross-device interaction design |
 
