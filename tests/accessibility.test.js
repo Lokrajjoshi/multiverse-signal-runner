@@ -12,6 +12,8 @@ test('interactive surface keeps accessible focus and motion contracts', async ()
   assert.match(html, /aria-label="Touch controls"/);
   assert.match(html, /aria-label="Move left"/);
   assert.match(html, /aria-label="Move right"/);
+  assert.match(html, /aria-label="Initialise Multiverse Signal Runner mission"/);
+  assert.match(html, /aria-label="Validate nearby anomaly"/);
   assert.match(css, /button:focus-visible,a:focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
 });
