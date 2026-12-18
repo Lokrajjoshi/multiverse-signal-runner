@@ -1,4 +1,5 @@
 import { MISSIONS, applyHazard, clamp, missionIndex, missionProgress, rankFromScore, scoreSignal, validateHazard } from './src/engine.js';
+import { clearInputAndPause } from './src/input.js';
 
 const canvas = document.querySelector('#game');
 const ctx = canvas.getContext('2d');
@@ -176,6 +177,26 @@ startButton.addEventListener('click',()=>{reset();running=true;paused=false;over
 pauseButton.addEventListener('click',()=>{if(!running)return;paused=!paused;pauseButton.textContent=paused?'RESUME':'PAUSE';});
 window.addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();keys.add(e.code);if(e.code==='Space')emitPulse();if(e.code==='KeyP')pauseButton.click();});
 window.addEventListener('keyup',e=>keys.delete(e.code));
-document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;const down=e=>{e.preventDefault();keys.add(code);if(code==='Space')emitPulse();};const up=e=>{e.preventDefault();keys.delete(code);};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);});
+function pauseForFocusLoss(){clearInputAndPause(keys,{running,paused,pauseButton,setPaused:value=>{paused=value;}});}
+window.addEventListener('blur',pauseForFocusLoss);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseForFocusLoss();});
+document.querySelectorAll('[data-key]').forEach(btn=>{
+  const code=btn.dataset.key;
+  const down=e=>{
+    e.preventDefault();
+    btn.setPointerCapture?.(e.pointerId);
+    keys.add(code);
+    if(code==='Space')emitPulse();
+  };
+  const up=e=>{
+    e.preventDefault();
+    keys.delete(code);
+    if(btn.hasPointerCapture?.(e.pointerId))btn.releasePointerCapture(e.pointerId);
+  };
+  btn.addEventListener('pointerdown',down);
+  btn.addEventListener('pointerup',up);
+  btn.addEventListener('pointercancel',up);
+  btn.addEventListener('lostpointercapture',up);
+});
 
 reset();requestAnimationFrame(loop);
