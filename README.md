@@ -42,6 +42,8 @@ For playtesting, accessibility feedback, and focused pull requests, read the [co
 | Validate anomaly | `Space` | **Pulse** button |
 | Pause / resume | `P` | Pause control |
 
+When the page loses focus, an active run pauses and held controls are released.
+
 ## Technical breakdown
 
 | Layer | Implementation | What it demonstrates |
@@ -49,9 +51,9 @@ For playtesting, accessibility feedback, and focused pull requests, read the [co
 | Architecture | Dependency-free ES modules, Canvas 2D renderer, deterministic domain engine | Separation of presentation, state, and business rules |
 | Game logic | Mission progression, collision system, scoring, combo/rank model, validation pulse | Event-driven logic and state management |
 | Analytics | Live integrity, coverage, insight, signal, and high-score telemetry | Metrics-first product thinking |
-| Quality | 14 native Node.js tests with the native test runner | Testable rules without framework overhead |
+| Quality | 9 native Node.js tests with the native test runner | Testable rules without framework overhead |
 | Delivery | GitHub Actions CI and GitHub Pages deployment | Automated verification and release workflow |
-| Experience | Responsive keyboard and touch controls, reduced-motion support | Accessible, cross-device interaction design |
+| Experience | Responsive keyboard controls, captured touch input, focus-loss pause, reduced-motion support | Resilient cross-device interaction design |
 
 [Read the architecture note](docs/architecture.md) · [Explore the SQL/API validation examples](docs/sql-api-validation.md) · [View the changelog and roadmap](CHANGELOG.md) · [Use the playtest checklist](docs/playtest-checklist.md)
 
